@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f8">
+  <meta name="description" content="A personal profile for Inderneel Dhanushmate, aspiring software engineer focused on AI and full stack development.">
+  <title>Inderneel Dhanushmate — Developer Profile</title>
+  <style>
+    /* 1. Theme tokens */
+    :root {
+      color-scheme: light;
+      --page: #f4f5f8;
+      --surface: #fff;
+      --surface-soft: #f8f9fc;
+      --ink: #192033;
+      --muted: #687187;
+      --line: #e6e9f0;
+      --accent: #5265d8;
+      --accent-strong: #4254c8;
+      --accent-soft: #eef0ff;
+      --status: #278568;
+      --status-soft: #e9f7f1;
+      --shadow: 0 28px 70px rgb(28 38 72 / 10%), 0 3px 12px rgb(28 38 72 / 4%);
+      --radius-card: 26px;
+      --ease: 180ms ease;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10141e;
+      --surface: #191f2d;
+      --surface-soft: #202737;
+      --ink: #edf0f8;
+      --muted: #a2abc0;
+      --line: #30394b;
+      --accent: #a9b2ff;
+      --accent-strong: #c0c6ff;
+      --accent-soft: #292e4b;
+      --status: #7ed5b5;
+      --status-soft: #203b37;
+      --shadow: 0 28px 70px rgb(0 0 0 / 28%), 0 3px 12px rgb(0 0 0 / 15%);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgb(111 126 230 / 9%), transparent 34rem),
+        radial-gradient(ellipse at 90% 82%, rgb(164 137 215 / 8%), transparent 30rem),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--ease), color var(--ease);
+    }
+    button { font: inherit; }
+
+    /* 2. Page layout */
+    .page-shell { width: min(100% - 32px, 1040px); margin-inline: auto; padding-block: 24px 36px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-bottom: clamp(28px, 6vh, 64px); }
+    .wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: .84rem; font-weight: 720; letter-spacing: .015em; }
+    .wordmark-mark { display: grid; width: 34px; aspect-ratio: 1; place-items: center; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--accent); font-size: .76rem; letter-spacing: -.06em; }
+    .theme-toggle { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: 9px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); cursor: pointer; transition: border-color var(--ease), background-color var(--ease), transform var(--ease); }
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle:active { transform: translateY(0); }
+    .theme-toggle svg { width: 17px; height: 17px; }
+    .theme-label { color: var(--muted); font-size: .78rem; font-weight: 600; }
+
+    /* 3. Profile card */
+    .profile-card { position: relative; overflow: hidden; width: min(100%, 760px); margin-inline: auto; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow); animation: card-arrive 620ms cubic-bezier(.2,.75,.25,1) both; }
+    .card-accent { height: 7px; background: linear-gradient(90deg, #6d7be2, #a99bd8 58%, #d2c4ea); }
+    .card-content { padding: clamp(24px, 5vw, 48px); }
+    .identity { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 34px); }
+    .avatar { display: grid; width: 112px; aspect-ratio: 1; place-items: center; border: 1px solid rgb(255 255 255 / 60%); border-radius: 30px; background: linear-gradient(145deg, #e7eaff, #d9d5f4 58%, #e8e2f4); color: #4857b6; box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%); font-size: 1.9rem; font-weight: 750; letter-spacing: -.08em; }
+    [data-theme="dark"] .avatar { border-color: #515b7d; background: linear-gradient(145deg, #343e68, #3b345d); color: #e1e4ff; box-shadow: none; }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.65rem); font-weight: 760; letter-spacing: -.055em; line-height: 1.12; overflow-wrap: anywhere; }
+    .role { margin: 10px 0 0; color: var(--muted); font-size: clamp(.95rem, 2.2vw, 1.08rem); line-height: 1.5; }
+    .intro { max-width: 60ch; margin: 32px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.75; }
+    .section-rule { height: 1px; margin-block: 30px; border: 0; background: var(--line); }
+    .details-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+    .detail-heading { margin: 0 0 14px; color: var(--muted); font-size: .71rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .education { display: flex; align-items: flex-start; gap: 13px; }
+    .detail-icon { display: grid; width: 39px; min-width: 39px; aspect-ratio: 1; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: var(--accent); background: var(--surface-soft); }
+    .detail-icon svg { width: 18px; height: 18px; }
+    .education-degree { margin: 1px 0 5px; font-size: .92rem; font-weight: 690; line-height: 1.4; }
+    .education-school { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill { display: inline-flex; min-height: 35px; align-items: center; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface-soft); font-size: .82rem; font-weight: 620; transition: transform var(--ease), border-color var(--ease), color var(--ease), background-color var(--ease); }
+    .skill:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent-strong); }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .availability { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: .84rem; }
+    .status-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--status); box-shadow: 0 0 0 4px var(--status-soft); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .copy-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid var(--accent); border-radius: 13px; color: #fff; background: #5265d8; font-size: .86rem; font-weight: 680; cursor: pointer; transition: background-color var(--ease), transform var(--ease), box-shadow var(--ease); }
+    [data-theme="dark"] .copy-button { color: #151a29; background: #a9b2ff; border-color: #a9b2ff; }
+    .copy-button:hover { background: #4254c8; box-shadow: 0 6px 18px rgb(82 101 216 / 24%); transform: translateY(-1px); }
+    [data-theme="dark"] .copy-button:hover { background: #c0c6ff; }
+    .copy-button:active { transform: translateY(0); }
+    .copy-button svg { width: 16px; height: 16px; }
+    .card-footer { margin: 0; padding: 18px clamp(24px, 5vw, 48px); border-top: 1px solid var(--line); color: var(--muted); background: var(--surface-soft); font-size: .8rem; line-height: 1.5; text-align: center; }
+    .page-note { margin: 24px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.5; text-align: center; }
+
+    /* 4. Focus and notification */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme-toggle:focus-visible, .copy-button:focus-visible { outline-offset: 4px; }
+    .toast { position: fixed; z-index: 5; right: 20px; bottom: 20px; display: flex; max-width: min(420px, calc(100vw - 32px)); align-items: center; gap: 11px; padding: 14px 17px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: var(--surface); box-shadow: 0 14px 36px rgb(20 28 52 / 18%); font-size: .88rem; font-weight: 620; opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity 200ms ease, transform 200ms ease; }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+    .toast-icon { display: grid; width: 23px; min-width: 23px; aspect-ratio: 1; place-items: center; border-radius: 50%; color: var(--status); background: var(--status-soft); font-size: .8rem; }
+    .toast[data-kind="error"] .toast-icon { color: #bd4858; background: #fbecef; }
+    [data-theme="dark"] .toast[data-kind="error"] .toast-icon { color: #ff9dab; background: #492c37; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @keyframes card-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 24px, 520px); padding-top: 14px; }
+      .topbar { margin-bottom: 25px; }
+      .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+      .identity { grid-template-columns: 76px minmax(0, 1fr); gap: 17px; }
+      .avatar { width: 76px; border-radius: 22px; font-size: 1.45rem; }
+      .eyebrow { font-size: .64rem; }
+      h1 { font-size: clamp(1.55rem, 7vw, 2rem); }
+      .role { margin-top: 7px; font-size: .88rem; }
+      .intro { margin-top: 25px; font-size: .92rem; }
+      .section-rule { margin-block: 23px; }
+      .details-grid { grid-template-columns: 1fr; gap: 23px; }
+      .card-bottom { align-items: flex-start; flex-direction: column; }
+      .actions, .copy-button { width: 100%; }
+      .copy-button { min-height: 48px; }
+      .toast { right: 12px; bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#profile" aria-label="Inderneel Dhanushmate profile home">
+        <span class="wordmark-mark" aria-hidden="true">ID</span>
+        <span>Personal profile</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <span class="theme-label" id="theme-label">Light theme</span>
+      </button>
+    </header>
+
+    <article class="profile-card" id="profile" aria-labelledby="profile-name">
+      <div class="card-accent" aria-hidden="true"></div>
+      <div class="card-content">
+        <header class="identity">
+          <div class="avatar" id="profile-avatar" role="img" aria-label="Initials ID">ID</div>
+          <div>
+            <p class="eyebrow">Developer profile</p>
+            <h1 id="profile-name">Inderneel Dhanushmate</h1>
+            <p class="role" id="profile-role">Aspiring Software Engineer | AI &amp; Full Stack Developer</p>
+          </div>
+        </header>
+
+        <p class="intro">Curious about software engineering and artificial intelligence, I enjoy exploring how thoughtful technology can solve practical problems. I’m passionate about learning new tools and building useful software applications.</p>
+
+        <hr class="section-rule">
+
+        <div class="details-grid">
+          <section aria-labelledby="education-heading">
+            <h2 class="detail-heading" id="education-heading">Education</h2>
+            <div class="education">
+              <span class="detail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5-9 5-9-5Z"></path><path d="M7 11.2V16c2.8 2.3 7.2 2.3 10 0v-4.8M21 9v6"></path></svg>
+              </span>
+              <div>
+                <p class="education-degree" id="profile-education">B.Tech in Artificial Intelligence</p>
+                <p class="education-school" id="profile-college">Anurag University</p>
+              </div>
+            </div>
+          </section>
+          <section aria-labelledby="skills-heading">
+            <h2 class="detail-heading" id="skills-heading">Technical skills</h2>
+            <ul class="skills" id="skill-list" aria-label="Technical skills">
+              <li class="skill">Python</li>
+              <li class="skill">Java</li>
+              <li class="skill">JavaScript</li>
+            </ul>
+          </section>
+        </div>
+
+        <hr class="section-rule">
+
+        <div class="card-bottom">
+          <p class="availability"><span class="status-dot" aria-hidden="true"></span><span>Open to learning and building</span></p>
+          <div class="actions">
+            <button class="copy-button" id="copy-profile" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+              Copy My Profile
+            </button>
+          </div>
+        </div>
+      </div>
+      <footer class="card-footer">Learning every day. Building with purpose.</footer>
+    </article>
+    <p class="page-note">A simple introduction to my interests, education, and technical skills.</p>
+  </main>
+
+  <div class="toast" id="notification" role="status" aria-live="polite" aria-atomic="true" data-kind="success">
+    <span class="toast-icon" id="notification-icon" aria-hidden="true">✓</span>
+    <span id="notification-message"></span>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Edit this object to customize the profile. Keep skills as an array of strings.
+      const profile = {
+        name: "Inderneel Dhanushmate",
+        role: "Aspiring Software Engineer | AI & Full Stack Developer",
+        education: "B.Tech in Artificial Intelligence",
+        college: "Anurag University",
+        skills: ["Python", "Java", "JavaScript"]
+      };
+
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeLabel = document.getElementById("theme-label");
+      const copyButton = document.getElementById("copy-profile");
+      const notification = document.getElementById("notification");
+      const notificationMessage = document.getElementById("notification-message");
+      const notificationIcon = document.getElementById("notification-icon");
+      let notificationTimer;
+
+      function getSavedTheme() {
+        try {
+          const saved = localStorage.getItem("avefold-profile-theme");
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (error) {
+          // Storage may be blocked; use the system preference below.
+        }
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function setTheme(theme, save = true) {
+        const isDark = theme === "dark";
+        root.dataset.theme = isDark ? "dark" : "light";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+        themeLabel.textContent = `${isDark ? "Dark" : "Light"} theme`;
+        themeIcon.innerHTML = isDark
+          ? '<path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"></path>'
+          : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#10141e" : "#f4f5f8");
+        if (save) {
+          try { localStorage.setItem("avefold-profile-theme", isDark ? "dark" : "light"); } catch (error) { /* Theme still works for this page view. */ }
+        }
+      }
+
+      function renderProfile() {
+        const name = document.getElementById("profile-name");
+        const role = document.getElementById("profile-role");
+        const education = document.getElementById("profile-education");
+        const college = document.getElementById("profile-college");
+        const avatar = document.getElementById("profile-avatar");
+        const skillList = document.getElementById("skill-list");
+        if (!name || !role || !education || !college || !avatar || !skillList) return;
+        name.textContent = profile.name;
+        role.textContent = profile.role;
+        education.textContent = profile.education;
+        college.textContent = profile.college;
+        const initials = profile.name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase();
+        avatar.textContent = initials || "ID";
+        avatar.setAttribute("aria-label", `Initials ${initials || "ID"}`);
+        skillList.replaceChildren(...profile.skills.map(skill => {
+          const item = document.createElement("li");
+          item.className = "skill";
+          item.textContent = skill;
+          return item;
+        }));
+      }
+
+      function showNotification(message, kind) {
+        window.clearTimeout(notificationTimer);
+        notification.dataset.kind = kind;
+        notificationMessage.textContent = message;
+        notificationIcon.textContent = kind === "success" ? "✓" : "!";
+        notification.classList.add("is-visible");
+        notificationTimer = window.setTimeout(() => notification.classList.remove("is-visible"), 3200);
+      }
+
+      async function copyProfile() {
+        const text = [
+          profile.name,
+          profile.role,
+          `Education: ${profile.education}, ${profile.college}`,
+          `Technical skills: ${profile.skills.join(", ")}`
+        ].join("\n");
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const temporaryField = document.createElement("textarea");
+            temporaryField.value = text;
+            temporaryField.setAttribute("readonly", "");
+            temporaryField.style.position = "fixed";
+            temporaryField.style.opacity = "0";
+            document.body.append(temporaryField);
+            temporaryField.select();
+            const copied = document.execCommand("copy");
+            temporaryField.remove();
+            if (!copied) throw new Error("Clipboard copy was not accepted");
+          }
+          showNotification("Profile copied successfully!", "success");
+        } catch (error) {
+          showNotification("Could not copy the profile. Please try again.", "error");
+        }
+      }
+
+      renderProfile();
+      setTheme(getSavedTheme(), false);
+      themeToggle.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+      copyButton.addEventListener("click", copyProfile);
+    })();
+  </script>
+</body>
+</html>
